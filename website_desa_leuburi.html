@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasar Desa Leuburi</title>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f8f5;
+    }
+    header {
+      background: linear-gradient(135deg, #2e8b57, #3cb371);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    nav {
+      background: #ffffff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 10px 0;
+    }
+    nav a {
+      color: #2e8b57;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #246b45;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1584628181748-99d0f6c19f72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=60') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero h2 {
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+    .hero p {
+      font-size: 1.2em;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+    .product, .form-section, .map-section, .login-section {
+      background: white;
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    }
+    footer {
+      background: #2e8b57;
+      color: white;
+      text-align: center;
+      padding: 16px;
+      margin-top: 60px;
+    }
+    input, textarea, button, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #2e8b57;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #246b45;
+    }
+    label {
+      font-weight: bold;
+    }
+    .product h2 {
+      color: #2e8b57;
+    }
+    .product img, .product video {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: 0;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pasar Desa Leuburi</h1>
+    <p>Tempat Warga Berbagi & Menjual Barang Antar Dusun</p>
+  </header>
+
+  <nav>
+    <a href="#">Beranda</a>
+    <a href="#login">Masuk</a>
+    <a href="#jual">Jual Barang</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <section class="hero">
+    <h2>Selamat Datang di Pasar Digital Desa Leuburi</h2>
+    <p>Wadah untuk warga dari setiap dusun di Desa Leuburi berbagi hasil bumi, ternak, dan kerajinan lokal secara mudah dan aman.</p>
+  </section>
+
+  <div class="container">
+    <section class="map-section">
+      <h2>Lokasi Kantor Desa Leuburi</h2>
+      <p>Berikut adalah lokasi kantor desa Leuburi yang bisa dikunjungi warga:</p>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3943.432768728423!2d123.55899767587256!3d-8.376667591637967!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2da47148adf3e87b%3A0xf8c8f9bb3c4ab2fa!2sLeuburi%2C%20Buyasuri%2C%20Kabupaten%20Lembata%2C%20Nusa%20Tenggara%20Timur!5e0!3m2!1sid!2sid!4v1693453327680!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <section class="login-section" id="login">
+      <h2>Login atau Daftar Akun Warga</h2>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="email@contoh.com" required>
+
+        <label for="password">Kata Sandi</label>
+        <input type="password" id="password" name="password" placeholder="Minimal 6 karakter" required>
+
+        <button type="submit">Masuk / Daftar</button>
+      </form>
+      <p style="font-size: 0.9em; color: gray;">Jika belum memiliki akun, Anda akan otomatis terdaftar saat pertama kali login.</p>
+      <div id="loginStatus"></div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Pasar Desa Leuburi. Untuk warga desa saling mendukung dan berbagi informasi jual beli lokal.</p>
+  </footer>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_demoKEY1234567890abcdefg",
+      authDomain: "pasar-leuburi.firebaseapp.com",
+      projectId: "pasar-leuburi",
+      storageBucket: "pasar-leuburi.appspot.com",
+      messagingSenderId: "1234567890",
+      appId: "1:1234567890:web:demoappid"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      auth.signInWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          document.getElementById('loginStatus').innerText = 'Berhasil masuk sebagai ' + userCredential.user.email;
+        })
+        .catch((error) => {
+          if (error.code === 'auth/user-not-found') {
+            auth.createUserWithEmailAndPassword(email, password)
+              .then((userCredential) => {
+                document.getElementById('loginStatus').innerText = 'Akun dibuat dan login sebagai ' + userCredential.user.email;
+              })
+              .catch((err) => {
+                document.getElementById('loginStatus').innerText = 'Gagal membuat akun: ' + err.message;
+              });
+          } else {
+            document.getElementById('loginStatus').innerText = 'Gagal masuk: ' + error.message;
+          }
+        });
+    });
+  </script>
+</body>
+</html>
